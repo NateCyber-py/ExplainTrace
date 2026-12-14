@@ -22,6 +22,9 @@ cd explaintrace
 pip install -e .
 Use code with caution.
 
+pip install "https://github.com/NateCyber-py/explaintrace/archive/refs/heads/main.zip#subdirectory=explaintrace"
+
+
 Usage
 
 

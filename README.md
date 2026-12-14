@@ -1,62 +1,55 @@
-ExplainTrace
+# ExplainTrace
 
+**Offline Python crash translator that reads live variables from memory.**
 
+ExplainTrace catches unhandled Python exceptions, inspects active variables at the crash line, and prints a plain-English diagnosis—without sending your code to any AI or external server.
 
-100% offline Python error translator with live variable inspection.
-ExplainTrace intercepts unhandled Python crashes, reads the actual values of your variables from memory at the exact millisecond the script broke, and translates confusing tracebacks into plain English—without uploading your code to any AI or external server.
+## Features
+- **100% Offline:** No cloud uploads, API keys, or telemetry.
+- **Live Memory Inspection:** Checks `frame.f_locals` at the exact failing line.
+- **Zero Dependencies:** Uses only Python's built-in standard library.
 
-Why ExplainTrace?
+## Install
 
-• 100% Offline & Private: Your code and variables never leave your machine. No API keys, no telemetry, no cloud uploads.
-• Live Memory Inspection: Doesn't just guess from error text—inspects frame.f_locals at the crash site to show what your variables actually held.
-• Zero Dependencies: Uses only the Python standard library. Won't bloat your virtual environments.
-
-Installation
-
-Install directly from PyPI:
-bash
+From PyPI:
+```bash
 pip install explaintrace
-Use code with caution.
-Or install the latest development version from GitHub:
-bash
-pip install "https://github.com/NateCyber-py/explaintrace/archive/refs/heads/main.zip#subdirectory=explaintrace"
-Use code with caution.
+```
 
-Usage
+From GitHub:
+```bash
+pip install "https://github.com"
+```
 
+## Usage
 
-1. CLI Mode
+**CLI Mode:**
+```bash
+explaintrace my_script.py
+```
 
-Run any Python script through explaintrace:
-bash
-explaintrace your_script.py
-Use code with caution.
-
-2. Import Mode
-
-Add one line at the top of any project (web server, game, or script) to enable automatic crash translation:
-python
+**Import Mode:**
+```python
 import explaintrace
-Use code with caution.
+```
 
-Example Output
+## Example
 
-When a script crashes on a missing dictionary key:
-python
-user_profile = {"username": "alex", "role": "admin"}
-print(user_profile["email"])
-Use code with caution.
-ExplainTrace appends a clear diagnosis below the standard traceback:
-text
+```python
+config = {"host": "localhost", "port": 8080}
+print(config["timeout"])
+```
+
+Output below the traceback:
+```text
 ============================================================
 EXPLAINTRACE DIAGNOSIS
-app.py
+server.py
 2
 ============================================================
-Dictionary key 'email' is missing. Available dictionary keys: {'user_profile': ['username', 'role']}
+Dictionary key 'timeout' is missing. Available dictionary keys: {'config': ['host', 'port']}
 ============================================================
-Use code with caution.
+```
 
-License
-
-Released into the public domain under The Unlicense. Do whatever you want with it.
+## License
+Public domain under **The Unlicense**.

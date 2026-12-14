@@ -1,0 +1,11 @@
+README.txt
+pyproject.toml
+explaintrace/__init__.py
+explaintrace/cli.py
+explaintrace/interceptor.py
+explaintrace/rules.py
+explaintrace.egg-info/PKG-INFO
+explaintrace.egg-info/SOURCES.txt
+explaintrace.egg-info/dependency_links.txt
+explaintrace.egg-info/entry_points.txt
+explaintrace.egg-info/top_level.txt

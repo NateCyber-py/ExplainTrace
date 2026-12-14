@@ -1,0 +1,2 @@
+[console_scripts]
+explaintrace = explaintrace.cli:main
